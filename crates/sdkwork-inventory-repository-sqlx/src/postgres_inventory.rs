@@ -608,7 +608,7 @@ impl PostgresCommerceInventoryStore {
         .await
         .map_err(|error| store_error("failed to apply merchant inventory adjustment", error))?;
 
-        let movement_id = uuid::Uuid::new_v4().to_string();
+        let movement_id = crate::entity_identity::next_snowflake_id();
         let movement_no = adjustment_movement_no(&movement_id, &now);
         let direction = if quantity_delta > 0 { "in" } else { "out" };
 

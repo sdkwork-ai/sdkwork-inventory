@@ -1,3 +1,4 @@
+mod entity_identity;
 pub mod postgres_inventory;
 
 pub use postgres_inventory::{
