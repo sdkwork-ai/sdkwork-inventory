@@ -26,13 +26,13 @@ const targets = [
     operations: [
       {
         method: 'get', path: '/app/v3/api/shops/current/inventory/stocks',
-        operationId: 'inventory.stocks.list', permission: 'commerce.inventory.read',
+        operationId: 'stocks.list', permission: 'commerce.inventory.read',
         parameters: pageParameters, response: 'InventoryStockPageResponse',
         summary: 'List the current shop inventory stocks.',
       },
       {
         method: 'post', path: '/app/v3/api/shops/current/inventory/stocks/{stockId}/adjustments',
-        operationId: 'inventory.stocks.adjustments.create', permission: 'commerce.inventory.manage',
+        operationId: 'stocks.adjustments.create', permission: 'commerce.inventory.manage',
         parameters: [{ name: 'stockId', in: 'path', required: true, schema: { type: 'string', minLength: 1 } }],
         body: 'CreateInventoryAdjustmentRequest', response: 'InventoryStockResourceResponse', status: '201',
         summary: 'Create an inventory stock adjustment for the current shop.',
@@ -49,7 +49,7 @@ const targets = [
     operations: [
       {
         method: 'get', path: '/backend/v3/api/inventory/stocks',
-        operationId: 'inventory.stocks.list', permission: 'commerce.inventory.read',
+        operationId: 'stocks.list', permission: 'commerce.inventory.read',
         parameters: [
           { name: 'sku_id', in: 'query', required: false, schema: { type: 'string' } },
           { name: 'warehouse_id', in: 'query', required: false, schema: { type: 'string' } },
@@ -60,14 +60,14 @@ const targets = [
       },
       {
         method: 'patch', path: '/backend/v3/api/inventory/stocks/{stockId}',
-        operationId: 'inventory.stocks.update', permission: 'commerce.inventory.manage',
+        operationId: 'stocks.update', permission: 'commerce.inventory.manage',
         parameters: [{ name: 'stockId', in: 'path', required: true, schema: { type: 'string', minLength: 1 } }],
         body: 'UpdateInventoryStockRequest', response: 'InventoryStockResourceResponse',
         summary: 'Update an inventory stock record.',
       },
       {
         method: 'post', path: '/backend/v3/api/inventory/stocks/{stockId}/adjustments',
-        operationId: 'inventory.stocks.adjustments.create', permission: 'commerce.inventory.manage',
+        operationId: 'stocks.adjustments.create', permission: 'commerce.inventory.manage',
         idempotent: true,
         parameters: [
           { name: 'stockId', in: 'path', required: true, schema: { type: 'string', minLength: 1 } },
@@ -83,7 +83,7 @@ const targets = [
       },
       {
         method: 'get', path: '/backend/v3/api/inventory/reservations',
-        operationId: 'inventory.reservations.list', permission: 'commerce.inventory.read',
+        operationId: 'reservations.list', permission: 'commerce.inventory.read',
         parameters: [
           { name: 'order_id', in: 'query', required: false, schema: { type: 'string' } },
           { name: 'sku_id', in: 'query', required: false, schema: { type: 'string' } },
@@ -94,7 +94,7 @@ const targets = [
       },
       {
         method: 'get', path: '/backend/v3/api/inventory/movements',
-        operationId: 'inventory.movements.list', permission: 'commerce.inventory.read',
+        operationId: 'movements.list', permission: 'commerce.inventory.read',
         parameters: [
           { name: 'sku_id', in: 'query', required: false, schema: { type: 'string' } },
           { name: 'movement_type', in: 'query', required: false, schema: { type: 'string' } },

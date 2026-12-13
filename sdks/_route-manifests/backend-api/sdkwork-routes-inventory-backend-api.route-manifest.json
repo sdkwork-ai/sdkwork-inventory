@@ -17,7 +17,7 @@
     {
       "method": "GET",
       "path": "/backend/v3/api/inventory/stocks",
-      "operationId": "inventory.stocks.list",
+      "operationId": "stocks.list",
       "tags": [
         "inventory"
       ],
@@ -39,7 +39,7 @@
     {
       "method": "PATCH",
       "path": "/backend/v3/api/inventory/stocks/{stockId}",
-      "operationId": "inventory.stocks.update",
+      "operationId": "stocks.update",
       "tags": [
         "inventory"
       ],
@@ -61,7 +61,7 @@
     {
       "method": "POST",
       "path": "/backend/v3/api/inventory/stocks/{stockId}/adjustments",
-      "operationId": "inventory.stocks.adjustments.create",
+      "operationId": "stocks.adjustments.create",
       "tags": [
         "inventory"
       ],
@@ -83,7 +83,7 @@
     {
       "method": "GET",
       "path": "/backend/v3/api/inventory/reservations",
-      "operationId": "inventory.reservations.list",
+      "operationId": "reservations.list",
       "tags": [
         "inventory"
       ],
@@ -105,7 +105,7 @@
     {
       "method": "GET",
       "path": "/backend/v3/api/inventory/movements",
-      "operationId": "inventory.movements.list",
+      "operationId": "movements.list",
       "tags": [
         "inventory"
       ],

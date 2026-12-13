@@ -34,7 +34,7 @@
           "inventory"
         ],
         "summary": "List inventory stocks for operators.",
-        "operationId": "inventory.stocks.list",
+        "operationId": "stocks.list",
         "parameters": [
           {
             "name": "sku_id",
@@ -163,7 +163,7 @@
         "x-sdkwork-owner": "sdkwork-inventory",
         "x-sdkwork-api-authority": "sdkwork-inventory-backend-api",
         "x-sdkwork-domain": "commerce",
-        "x-sdkwork-resource": "inventory.stocks",
+        "x-sdkwork-resource": "stocks",
         "x-sdkwork-request-context": "WebRequestContext",
         "x-sdkwork-api-surface": "backend-api",
         "x-sdkwork-server-request-id": true,
@@ -179,7 +179,7 @@
           "inventory"
         ],
         "summary": "Update an inventory stock record.",
-        "operationId": "inventory.stocks.update",
+        "operationId": "stocks.update",
         "parameters": [
           {
             "name": "stockId",
@@ -272,7 +272,7 @@
         "x-sdkwork-owner": "sdkwork-inventory",
         "x-sdkwork-api-authority": "sdkwork-inventory-backend-api",
         "x-sdkwork-domain": "commerce",
-        "x-sdkwork-resource": "inventory.stocks",
+        "x-sdkwork-resource": "stocks",
         "x-sdkwork-request-context": "WebRequestContext",
         "x-sdkwork-api-surface": "backend-api",
         "x-sdkwork-server-request-id": true,
@@ -298,7 +298,7 @@
           "inventory"
         ],
         "summary": "Adjust an inventory stock record and append a movement.",
-        "operationId": "inventory.stocks.adjustments.create",
+        "operationId": "stocks.adjustments.create",
         "parameters": [
           {
             "name": "stockId",
@@ -401,7 +401,7 @@
         "x-sdkwork-owner": "sdkwork-inventory",
         "x-sdkwork-api-authority": "sdkwork-inventory-backend-api",
         "x-sdkwork-domain": "commerce",
-        "x-sdkwork-resource": "inventory.stocks.adjustments",
+        "x-sdkwork-resource": "stocks.adjustments",
         "x-sdkwork-request-context": "WebRequestContext",
         "x-sdkwork-api-surface": "backend-api",
         "x-sdkwork-server-request-id": true,
@@ -428,7 +428,7 @@
           "inventory"
         ],
         "summary": "List inventory reservations.",
-        "operationId": "inventory.reservations.list",
+        "operationId": "reservations.list",
         "parameters": [
           {
             "name": "order_id",
@@ -557,7 +557,7 @@
         "x-sdkwork-owner": "sdkwork-inventory",
         "x-sdkwork-api-authority": "sdkwork-inventory-backend-api",
         "x-sdkwork-domain": "commerce",
-        "x-sdkwork-resource": "inventory.reservations",
+        "x-sdkwork-resource": "reservations",
         "x-sdkwork-request-context": "WebRequestContext",
         "x-sdkwork-api-surface": "backend-api",
         "x-sdkwork-server-request-id": true,
@@ -573,7 +573,7 @@
           "inventory"
         ],
         "summary": "List inventory movements.",
-        "operationId": "inventory.movements.list",
+        "operationId": "movements.list",
         "parameters": [
           {
             "name": "sku_id",
@@ -694,7 +694,7 @@
         "x-sdkwork-owner": "sdkwork-inventory",
         "x-sdkwork-api-authority": "sdkwork-inventory-backend-api",
         "x-sdkwork-domain": "commerce",
-        "x-sdkwork-resource": "inventory.movements",
+        "x-sdkwork-resource": "movements",
         "x-sdkwork-request-context": "WebRequestContext",
         "x-sdkwork-api-surface": "backend-api",
         "x-sdkwork-server-request-id": true,

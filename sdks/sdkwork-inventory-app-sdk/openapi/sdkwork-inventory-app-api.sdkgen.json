@@ -34,7 +34,7 @@
           "inventory"
         ],
         "summary": "List the current shop inventory stocks.",
-        "operationId": "inventory.stocks.list",
+        "operationId": "stocks.list",
         "parameters": [
           {
             "name": "page",
@@ -139,7 +139,7 @@
         "x-sdkwork-owner": "sdkwork-inventory",
         "x-sdkwork-api-authority": "sdkwork-inventory-app-api",
         "x-sdkwork-domain": "commerce",
-        "x-sdkwork-resource": "inventory.stocks",
+        "x-sdkwork-resource": "stocks",
         "x-sdkwork-request-context": "WebRequestContext",
         "x-sdkwork-api-surface": "app-api",
         "x-sdkwork-server-request-id": true,
@@ -155,7 +155,7 @@
           "inventory"
         ],
         "summary": "Create an inventory stock adjustment for the current shop.",
-        "operationId": "inventory.stocks.adjustments.create",
+        "operationId": "stocks.adjustments.create",
         "parameters": [
           {
             "name": "stockId",
@@ -248,7 +248,7 @@
         "x-sdkwork-owner": "sdkwork-inventory",
         "x-sdkwork-api-authority": "sdkwork-inventory-app-api",
         "x-sdkwork-domain": "commerce",
-        "x-sdkwork-resource": "inventory.stocks.adjustments",
+        "x-sdkwork-resource": "stocks.adjustments",
         "x-sdkwork-request-context": "WebRequestContext",
         "x-sdkwork-api-surface": "app-api",
         "x-sdkwork-server-request-id": true,

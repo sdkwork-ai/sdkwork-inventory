@@ -17,7 +17,7 @@
     {
       "method": "GET",
       "path": "/app/v3/api/shops/current/inventory/stocks",
-      "operationId": "inventory.stocks.list",
+      "operationId": "stocks.list",
       "tags": [
         "inventory"
       ],
@@ -39,7 +39,7 @@
     {
       "method": "POST",
       "path": "/app/v3/api/shops/current/inventory/stocks/{stockId}/adjustments",
-      "operationId": "inventory.stocks.adjustments.create",
+      "operationId": "stocks.adjustments.create",
       "tags": [
         "inventory"
       ],
