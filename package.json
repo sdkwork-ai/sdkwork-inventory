@@ -55,6 +55,9 @@
   "pnpm": {
     "overrides": {
       "@sdkwork/sdk-common": "workspace:*"
-    }
+    },
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   }
 }
