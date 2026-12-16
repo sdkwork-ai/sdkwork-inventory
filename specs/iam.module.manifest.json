@@ -12,7 +12,8 @@
         "action": "read",
         "status": "active",
         "since": "1.0.0",
-        "replacementCode": null
+        "replacementCode": null,
+        "group": "commerce.inventory_inventory"
       },
       {
         "code": "commerce.inventory.manage",
@@ -21,7 +22,19 @@
         "action": "manage",
         "status": "active",
         "since": "1.0.0",
-        "replacementCode": null
+        "replacementCode": null,
+        "group": "commerce.inventory_inventory"
+      }
+    ],
+    "groups": [
+      {
+        "code": "commerce.inventory_inventory",
+        "name": "Inventory",
+        "description": "Permission bundle owned by inventory for inventory",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
       }
     ]
   }
