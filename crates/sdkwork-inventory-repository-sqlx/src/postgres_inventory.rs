@@ -158,11 +158,10 @@ impl PostgresCommerceInventoryStore {
             SELECT COUNT(*) AS total
             FROM commerce_inventory_stock
             WHERE tenant_id = $1
-              AND (organization_id = CASE WHEN COALESCE($3, '') = '' THEN '0' ELSE $2 END)
+              AND organization_id = $2
             "#,
         )
         .bind(&query.tenant_id)
-        .bind(organization_id)
         .bind(organization_id)
         .fetch_one(&self.pool)
         .await
@@ -176,13 +175,12 @@ impl PostgresCommerceInventoryStore {
                    sold_quantity, safety_stock_quantity, version, status, created_at, updated_at
             FROM commerce_inventory_stock
             WHERE tenant_id = $1
-              AND (organization_id = CASE WHEN COALESCE($3, '') = '' THEN '0' ELSE $2 END)
+              AND organization_id = $2
             ORDER BY updated_at DESC, id DESC
-            LIMIT $4 OFFSET $5
+            LIMIT $3 OFFSET $4
             "#,
         )
         .bind(&query.tenant_id)
-        .bind(organization_id)
         .bind(organization_id)
         .bind(page_size)
         .bind(offset)
@@ -237,7 +235,7 @@ impl PostgresCommerceInventoryStore {
                 updated_at = $4
             WHERE tenant_id = $5
               AND id = $6
-              AND ($7 = '' OR organization_id = $7)
+              AND organization_id = $7
             "#,
         )
         .bind(command.available_quantity)
@@ -354,7 +352,7 @@ impl PostgresCommerceInventoryStore {
             FROM commerce_inventory_stock
             WHERE tenant_id = $1
               AND id = $2
-              AND ($3 = '' OR organization_id = $3)
+              AND organization_id = $3
             FOR UPDATE
             "#,
         )
@@ -562,7 +560,7 @@ impl PostgresCommerceInventoryStore {
             FROM commerce_inventory_stock
             WHERE tenant_id = $1
               AND id = $2
-              AND ($3 = '' OR organization_id = $3)
+              AND organization_id = $3
             FOR UPDATE
             "#,
         )
@@ -688,10 +686,9 @@ async fn list_simple_page(
     let offset = (page - 1) * page_size;
     let organization_id = request.organization_id.unwrap_or("");
 
-    let count_sql = format!("SELECT COUNT(*) AS total FROM {table} WHERE tenant_id = $1 AND (organization_id = CASE WHEN COALESCE($3, '') = '' THEN '0' ELSE $2 END)");
+    let count_sql = format!("SELECT COUNT(*) AS total FROM {table} WHERE tenant_id = $1 AND organization_id = $2");
     let total_row = sqlx::query(sqlx::AssertSqlSafe(count_sql.as_str()))
         .bind(request.tenant_id)
-        .bind(organization_id)
         .bind(organization_id)
         .fetch_one(pool)
         .await
@@ -699,11 +696,10 @@ async fn list_simple_page(
     let total: i64 = total_row.try_get("total").unwrap_or(0);
 
     let list_sql = format!(
-        "SELECT {select_columns} FROM {table} WHERE tenant_id = $1 AND (organization_id = CASE WHEN COALESCE($3, '') = '' THEN '0' ELSE $2 END) ORDER BY {order_by} LIMIT $4 OFFSET $5"
+        "SELECT {select_columns} FROM {table} WHERE tenant_id = $1 AND organization_id = $2 ORDER BY {order_by} LIMIT $3 OFFSET $4"
     );
     let rows = sqlx::query(sqlx::AssertSqlSafe(list_sql.as_str()))
         .bind(request.tenant_id)
-        .bind(organization_id)
         .bind(organization_id)
         .bind(page_size)
         .bind(offset)
