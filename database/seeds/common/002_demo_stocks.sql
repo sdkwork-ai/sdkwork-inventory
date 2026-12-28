@@ -74,6 +74,21 @@ ON CONFLICT (id) DO UPDATE SET
     updated_at = NOW()::text;
 
 -- ---------------------------------------------------------------------------
+-- Keep the demo reservation's stock row consistent with the reserved
+-- reservation below. The generated stock rows start fully available; SKU
+-- 160001 carries the seeded 2-unit `demo-order-1` reservation, so its ledger
+-- must show those units as reserved (otherwise the hourly expiry sweeper can
+-- never release the reservation).
+-- ---------------------------------------------------------------------------
+UPDATE commerce_inventory_stock
+SET available_quantity = GREATEST(on_hand_quantity - 2, 0),
+    reserved_quantity = 2,
+    updated_at = NOW()::text
+WHERE id = 'demo-stock-160001'
+  AND tenant_id = '100001'
+  AND organization_id = '0';
+
+-- ---------------------------------------------------------------------------
 -- Movement ledger: a couple of inbound and outbound rows behind the demo stock
 -- ---------------------------------------------------------------------------
 INSERT INTO commerce_inventory_movement
