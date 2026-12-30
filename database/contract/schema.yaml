@@ -15,3 +15,6 @@ tables:
   - name: commerce_inventory_reservation
     write_owner: sdkwork-commerce-platform
     reference_only: true
+  - name: commerce_inventory_movement
+    lifecycle_status: active
+    owner: sdkwork-inventory

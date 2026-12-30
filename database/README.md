@@ -6,9 +6,9 @@ Reference contract for inventory capability tables under commerce platform boots
 
 This module is in **initialization state** for greenfield deployments:
 
-1. **Baseline** — `database/ddl/baseline/{engine}/0001_inventory_baseline.sql` contains the full DDL snapshot.
-2. **Migrations** — `database/migrations/{engine}/` is reserved for post-GA incremental schema changes only. It is intentionally empty at initialization.
-3. **Drift** — run `pnpm db:drift:check` before release.
+1. **Baseline**: `database/ddl/baseline/{engine}/0001_inventory_baseline.sql` contains the consolidated stock, reservation, and movement DDL snapshot.
+2. **Migrations**: `database/migrations/{engine}/` carries ordered incremental changes when the inventory contract evolves.
+3. **Drift**: run `pnpm db:drift:check` before release.
 
 ## Commands
 
