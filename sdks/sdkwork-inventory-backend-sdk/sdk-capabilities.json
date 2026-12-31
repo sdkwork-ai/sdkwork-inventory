@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:93ac9473617d55582cf0a27940fed8332886e22b7f3d6699199c94a246db08fc",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-inventory-backend-sdk",
+  "sdkName": "sdkwork-inventory-backend-sdk",
+  "title": "SDKWork Inventory Backend API SDK",
+  "sdkOwner": "sdkwork-inventory",
+  "apiAuthority": "sdkwork-inventory-backend-api",
+  "apiPrefix": "/backend/v3/api",
+  "surface": "backend-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "dual-token"
+  ],
+  "primaryClient": "SdkworkBackendClient",
+  "packageName": "@sdkwork/inventory-backend-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/inventory-backend-sdk",
+      "transportPackageName": "sdkwork-inventory-backend-sdk-generated-typescript",
+      "workspace": "sdkwork-inventory-backend-sdk-typescript",
+      "generatedOutput": "sdkwork-inventory-backend-sdk-typescript/generated/server-openapi",
+      "generatedReadme": "sdkwork-inventory-backend-sdk-typescript/generated/server-openapi/README.md",
+      "install": "npm install @sdkwork/inventory-backend-sdk",
+      "status": "materialized",
+      "version": "0.1.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "inventory.movements",
+      "tag": "inventory",
+      "operations": [
+        {
+          "operationId": "movements.list",
+          "callPath": "inventory.movements.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/inventory/movements",
+          "auth": "dual-token",
+          "summary": "List inventory movements."
+        }
+      ]
+    },
+    {
+      "name": "inventory.reservations",
+      "tag": "inventory",
+      "operations": [
+        {
+          "operationId": "reservations.list",
+          "callPath": "inventory.reservations.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/inventory/reservations",
+          "auth": "dual-token",
+          "summary": "List inventory reservations."
+        }
+      ]
+    },
+    {
+      "name": "inventory.stocks",
+      "tag": "inventory",
+      "operations": [
+        {
+          "operationId": "stocks.list",
+          "callPath": "inventory.stocks.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/inventory/stocks",
+          "auth": "dual-token",
+          "summary": "List inventory stocks for operators."
+        },
+        {
+          "operationId": "stocks.update",
+          "callPath": "inventory.stocks.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/inventory/stocks/{stockId}",
+          "auth": "dual-token",
+          "summary": "Update an inventory stock record."
+        }
+      ]
+    },
+    {
+      "name": "inventory.stocks.adjustments",
+      "tag": "inventory",
+      "operations": [
+        {
+          "operationId": "stocks.adjustments.create",
+          "callPath": "inventory.stocks.adjustments.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/inventory/stocks/{stockId}/adjustments",
+          "auth": "dual-token",
+          "summary": "Adjust an inventory stock record and append a movement."
+        }
+      ]
+    }
+  ],
+  "dependencies": [],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/inventory-backend-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": [
+      "sdkwork-inventory-backend-sdk-typescript/generated/server-openapi/README.md"
+    ]
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "node ../sdkwork-specs/tools/check-sdk-standard.mjs --workspace ."
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}

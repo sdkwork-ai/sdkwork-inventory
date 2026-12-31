@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:2754557a55cc74935c1edff96f6fa2ac0a6ff03276596f11102d20f3be3eb23c",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-inventory-app-sdk",
+  "sdkName": "sdkwork-inventory-app-sdk",
+  "title": "SDKWork Inventory App API SDK",
+  "sdkOwner": "sdkwork-inventory",
+  "apiAuthority": "sdkwork-inventory-app-api",
+  "apiPrefix": "/app/v3/api",
+  "surface": "app-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "dual-token"
+  ],
+  "primaryClient": "SdkworkAppClient",
+  "packageName": "@sdkwork/inventory-app-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/inventory-app-sdk",
+      "transportPackageName": "sdkwork-inventory-app-sdk-generated-typescript",
+      "workspace": "sdkwork-inventory-app-sdk-typescript",
+      "generatedOutput": "sdkwork-inventory-app-sdk-typescript/generated/server-openapi",
+      "generatedReadme": "sdkwork-inventory-app-sdk-typescript/generated/server-openapi/README.md",
+      "install": "npm install @sdkwork/inventory-app-sdk",
+      "status": "materialized",
+      "version": "0.1.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "inventory.stocks",
+      "tag": "inventory",
+      "operations": [
+        {
+          "operationId": "stocks.list",
+          "callPath": "inventory.stocks.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/shops/current/inventory/stocks",
+          "auth": "dual-token",
+          "summary": "List the current shop inventory stocks."
+        }
+      ]
+    },
+    {
+      "name": "inventory.stocks.adjustments",
+      "tag": "inventory",
+      "operations": [
+        {
+          "operationId": "stocks.adjustments.create",
+          "callPath": "inventory.stocks.adjustments.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/shops/current/inventory/stocks/{stockId}/adjustments",
+          "auth": "dual-token",
+          "summary": "Create an inventory stock adjustment for the current shop."
+        }
+      ]
+    }
+  ],
+  "dependencies": [],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/inventory-app-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": [
+      "sdkwork-inventory-app-sdk-typescript/generated/server-openapi/README.md"
+    ]
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "node ../sdkwork-specs/tools/check-sdk-standard.mjs --workspace ."
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}
